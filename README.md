@@ -1,19 +1,18 @@
-# Think Trek Academy — PWA + Supabase starter
+# Think Trek Academy — v2 UI refresh
 
-A responsive learning-platform frontend with a Supabase-ready authentication and database layer.
+A mobile-first UP Board learning PWA prototype with a reference-inspired purple/pink visual system, student dashboard, class/subject/chapter navigation, tests, AI-teacher placeholder, study room demo, digital notebook, mind maps/flashcards, planner, books, learning games, parent access placeholder, and restricted admin entry point.
 
-## Quick start
-1. Your Supabase Project URL and Publishable Key are already filled in `supabase-config.js`. Follow `SETUP-SUPABASE.md` and run `supabase/schema.sql` in the Supabase SQL Editor to create the database tables and security policies.
-2. Start a local server: `python -m http.server 8000`
-3. Open http://localhost:8000.
+## Deploy
 
-## Included
-- Responsive dashboard and navigation; Class 9/10 sample course catalogue
-- Login / email-password registration / logout using Supabase Auth
-- Private student profiles and role-based admin overview
-- RLS-protected learning progress, quiz attempts and student notebook tables
-- Local notebook demo, flashcards, study planner, AI Teacher placeholder, Study Room demo
-- PWA manifest, icon, service-worker offline shell
+Serve the project root over HTTPS (for example, Vercel). Keep `index.html`, `auth.js`, `supabase-config.js`, `sw.js`, `manifest.webmanifest`, and `icon.svg` in the repository root. The database schema is in `supabase/schema.sql`.
 
-## Not yet production-complete
-Real-time moderated Study Rooms, AI server endpoint, parent consent/dashboard, private PDF Storage, live quizzes/content management, push notifications, and complete admin workflows still need implementation and security testing. Read `SETUP-SUPABASE.md` before launch.
+## Supabase
+
+`supabase-config.js` contains the browser project URL and publishable key. Never put a Supabase service-role/secret key in browser code. Authentication uses Supabase Auth and `auth.js`. Database-backed progress, quiz content, live chat, parent linking, and admin content management still require their corresponding data workflows and verified RLS policies.
+
+## Current implementation status
+
+- Implemented in this build: responsive UI navigation, class/subject/chapter demo navigation, local notebook storage/export, flashcards, sample practice questions, PWA install prompt/service worker registration, Supabase email/password authentication wiring.
+- Not yet connected: hosted AI answers, YouTube chapter catalog, downloadable book/PDF library, real-time study-room chat, full online test engine/results persistence, parent-student linking, full admin content-management screens, server-synced notes/progress.
+
+Do not treat sample counts, sample progress bars, room member counts, or sample quiz results as live student data.
